@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05070a">
-<title>G163 · 零点之后</title>
+<title>G163 · 零点之后（网页试玩版）</title>
 <style>
 :root{
   --bg:#05070a; --bg2:#0b1016; --ink:#dbe6ee; --dim:#8ba0b0; --dim2:#5e7383;
@@ -1209,7 +1209,7 @@ function whisper(){
    ========================================================== */
 function bootView(){
   var sv=loadSave();
-  var col='<div class="col">已收集结局 '+UNLOCKED.length+' / 4　·　建议佩戴耳机　·　全程约 2 小时（首通）</div>';
+  var col='<div class="col">已收集结局 '+UNLOCKED.length+' / 2　·　建议佩戴耳机　·　全程约 30 分钟（首通）</div>';
   return '<div id="boot"><div class="in">'+
     '<div class="k">G 1 6 3　·　广 州 南 — 雾 川</div>'+
     '<h1>零点<em>之后</em></h1>'+
@@ -1220,6 +1220,8 @@ function bootView(){
       (sv?'<button class="btn pri" onclick="continueGame()"><span>继 续 调 查</span></button>':'')+
       '<button class="btn '+(sv?"gho":"pri")+'" onclick="startGame()"><span>'+(sv?"重新开始":"开 始 调 查")+'</span></button>'+
     '</div>'+
+    '<div class="col" style="margin-top:10px">网页试玩版 · 只到第二站，共 2 个结局　·　　·　<a href="https://xhxcz.github.io/Download/" target="_blank" rel="noopener" '+
+      'style="color:#d8b36a;text-decoration:none;border-bottom:1px solid #6b5a33">在电脑上安装完整正式版 →</a></div>'+
     '<div class="warn">含闪烁画面、突发音效与轻度惊悚内容。<br>建议在安静环境、佩戴耳机游玩；随时可关闭音效。</div>'+
     col+
   '</div></div>';
@@ -1484,10 +1486,8 @@ function laptopView(){
     dic("bin","回收站","bin")+
     dic("web","浏览器","web")+
     dic("sys","筛选系统","sys")+
-    dicL("cab","车长室","cab",!S.items.ticket||!S.items.key)+
-    dicL("cam","监控回放","cam",!S.items.ticket)+
-    dicL("radio","广播台","radio",!S.items.ticket)+
-    dicL("vault","档案室","vault",!S.items.ticket)+
+    '<div class="dic" title="正式版专属" onclick="window.open(\'https://xhxcz.github.io/Download/\',\'_blank\')">'+
+      iconSVG("vault")+'<span>更多章节</span></div>'+
     '<div class="dic" onclick="shutDown()">'+iconSVG("sys")+'<span>关机</span></div>'+
     '</div>';
   h+='<div style="flex:1;min-width:0">'+laptopWindow()+'</div>';
@@ -1800,13 +1800,14 @@ function sysView(){
       '<div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">'+
       '<button class="btn" onclick="finalPick(\'leave\')"><span>拿起车票，下车</span></button>'+
       '<button class="btn" onclick="finalPick(\'stay\')"><span>接受改写，留在车上</span></button>'+
-      '<button class="btn pri" onclick="finalPick(\'together\')"><span>抓住她的手，一起下车</span></button>'+
-      '<button class="btn gho" onclick="finalPick(\'tear\')" style="border-color:#5b3a33;color:#d8a08f"><span>撕碎车票，看向那块屏幕</span></button>'+
       (S.items.tape?'<button class="btn" onclick="finalPick(\'tape\')" style="border-color:#3a4a55;color:#9fd0e0"><span>把磁带放进录音机</span></button>':"")+
       (S.items.tape&&S.vault&&S.vault.done?'<button class="btn pri" onclick="finalPick(\'zero\')" style="border-color:#8a6a2f;background:rgba(200,181,140,.1)"><span>按下播放键，然后抬头</span></button>':"")+
       '</div>'+
-      '<div style="margin-top:10px;font-size:10.5px;color:#5e8a9c">后两个选项需要条件。条件不足时，按钮会告诉你缺什么。</div>'+
-      '<div style="margin-top:14px"><button class="btn gho" onclick="go(\'laptop\')"><span>先回桌面（车长室还有一只箱子）</span></button></div></div>';
+      '<div style="margin-top:12px;font-size:11.5px;line-height:2;color:#7fa5b4">'+
+        '网页试玩版到这里为止：只有两个结局。<br>'+
+        '正式版还有第四章（车长室 · 监控回放 · 广播台 · 档案室）、六位密码的保险箱，以及另外四个结局。<br>'+
+        '<a href="https://xhxcz.github.io/Download/" target="_blank" rel="noopener" style="color:#d8b36a;text-decoration:none;border-bottom:1px solid #6b5a33">在电脑上安装完整正式版 →</a></div>'+
+      '<div style="margin-top:14px"><button class="btn gho" onclick="go(\'laptop\')"><span>先回桌面</span></button></div></div>';
   }
   h+='</div></div>';
   return h;
@@ -2088,7 +2089,8 @@ function endView(){
     '<div class="epi">'+body+'</div>'+
     '<div class="eft"><button class="btn" onclick="backToBoot()"><span>回到开头</span></button>'+
     '<button class="btn gho" onclick="startGame()"><span>再坐一次</span></button>'+
-    '<span class="col">已收集结局 '+UNLOCKED.length+' / 4</span></div>'+
+    '<button class="btn gho" onclick="window.open(\'https://xhxcz.github.io/Download/\',\'_blank\')"><span>下载正式版安装程序</span></button>'+
+    '<span class="col">已收集结局 '+UNLOCKED.length+' / 2</span></div>'+
     '<div style="margin-top:26px;border-top:1px solid #16222c;padding-top:14px;font-size:11px;line-height:2;color:#5f7f95">'+
     '已解锁：'+unlockList()+'<br><br>'+
     '<span style="color:#45606f">G163 已于 2026 年 12 月停止发售。<br>如果你在 03:17 看到这条消息，请关掉页面。</span></div>'+
